@@ -10,9 +10,9 @@ A playful, voice-first learning experience for NCERT mathematics, powered by Sar
 
 **Class X & XII · Interactive practice · Voice tutoring · Personalised review**
 
-**[▶ Watch the 1:41 product demo](https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v2-demo)** · [Mobile download](https://github.com/dakshdoesdev/sarvam-ai/releases/download/recall-v2-demo/Recall-V2-Demo-Mobile.mp4) · [Run locally](#try-recall)
+**[▶ Watch the final 1:04 product demo](https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v3-demo)** · [Mobile download](https://github.com/dakshdoesdev/sarvam-ai/releases/download/recall-v3-demo/Recall-V3-Original-Voice-Mobile.mp4) · [Run locally](#try-recall)
 
-<a href="https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v2-demo"><img src="docs/screenshots/hero-home-1280.png" alt="Recall's interactive Class XII home and maths exercise — open the product demo" width="100%"></a>
+<a href="https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v3-demo"><img src="docs/screenshots/hero-home-1280.png" alt="Recall's interactive Class XII home and maths exercise — open the product demo" width="100%"></a>
 
 </div>
 
@@ -90,6 +90,8 @@ Recall includes sample practice aligned with all 13 Class XII Mathematics (041) 
 Raw recorded audio and live transcripts are not persisted to SQLite; browser notes remain local. Live speech requires explicit consent. See [project details](docs/PROJECT_DETAILS.md) for limits, data handling and testing.
 
 Curriculum references: [CBSE Class XII Mathematics](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf#page=7), [NCERT Part I](https://ncert.nic.in/textbook.php?lemh1=1-6), [NCERT Part II](https://ncert.nic.in/textbook.php?lemh2=7-7), [CBSE Class X Mathematics](https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf#page=7). Original practice items; no copied textbook pages or affiliation. Learning workflow concept adapted from [Learn Anything by Nar](https://github.com/Nar101/learn-anything), MIT. [Nunito font](https://github.com/google/fonts/tree/main/ofl/nunito), [SIL OFL 1.1](OFL.txt).
+
+Previous [1:41 product demo](https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v2-demo) remains available.
 
 Original Sarvam Year-End Hackathon submission: [pinned v1 source](https://github.com/dakshdoesdev/sarvam-ai/tree/f16db4277fcf05b0ef3a3d3b98d13a6d2721c5b8) · [original demo release](https://github.com/dakshdoesdev/sarvam-ai/releases/tag/hackathon-demo-v1).
 
