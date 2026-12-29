@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall / Probability studio</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ef;color:#142f2c;font:16px/1.52 system-ui;margin:0}main{max-width:1110px;margin:auto;padding:24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cccfc6;padding-bottom:19px}strong{font-size:23px;letter-spacing:-1px}
+small,label,summary{font:600 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}
+#mode,.badge{background:#d7eddd;padding:6px 10px;border-radius:6px;font-size:13px}
+h1,h2,h3{font:normal 38px/1.12 Georgia;margin:14px 0}h1{font-size:clamp(39px,5vw,64px);letter-spacing:-2px;margin:34px 0 8px}h3{font-size:27px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 18px}
+section,details{padding:clamp(18px,3vw,32px);background:white;border:1px solid #d9dcd4;border-radius:20px;min-width:0}
+article{background:#103d38;color:#f9f8eb;border-radius:20px;padding:32px;min-width:0}
+article small,article h3{color:#cdf58b}article p{font:22px/1.5 Georgia}
+textarea{width:100%;resize:vertical;border:1px solid #bfcdc6;background:#fbfbf7;border-radius:10px;padding:14px;font:inherit;margin:10px 0}
+button,summary{cursor:pointer}button{border:none;background:#ecefe9;color:inherit;font:600 14px system-ui;border-radius:9px;padding:10px 14px}
+button:hover{filter:brightness(.93)}button:disabled{opacity:.5;cursor:wait}.primary{background:#c6ed78;color:#19372d;padding:13px 18px}
+#proposal{border-top:1px solid #ddd;margin-top:16px;padding-top:12px}#error{color:#a83212}
+#events div{padding:14px 0;border-top:1px solid #ddd;margin-top:15px;overflow-wrap:anywhere;white-space:pre-line}
+.coins{display:flex;gap:14px;margin:30px 0}.coins b{display:grid;place-items:center;background:#ffd799;color:#153e37;border-radius:50%;height:58px;width:58px;border:4px double #153e37;font:26px Georgia}
+.coins b+b{background:#acdacc}footer{margin:16px 0;font-size:13px;color:#49625b}
+@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:15px}article{padding:22px}}
+</style>
+<main>
+<header><strong>◒ &nbsp;Recall</strong><span id="mode">Connecting…</span><small id="user"></small></header>
+<h1>Teach it once. Correct it anytime.</h1>
+Two learning apps share one preference. You decide what sticks.
+<div class="grid">
+<section>
+<small>01 &nbsp; / &nbsp; Teach a preference</small><h2>Tutor</h2>
+<div class="row"><button id="basic">Start with basics</button><button id="advanced">Try a correction</button></div>
+<textarea id="message" aria-label="Learning preference" rows="3" maxlength="400">probability samajh nahi aati, basics se samjhao</textarea>
+<button id="preview" class="primary">Preview memory →</button>
+<div id="proposal" hidden>
+<small>Inferred · unsaved</small><p id="diff"></p>
+<button id="confirmSave" class="primary">Confirm & save</button> <button id="cancel">Discard</button>
+</div>
+<div id="error" role="alert"></div>
+</section>
+<article>
+<div class="row"><small>02 &nbsp; / &nbsp; Reader</small><small id="version"></small></div>
+<h2>Two fair coin tosses</h2>
+<div class="coins"><b>H</b><b>T</b></div>
+<h3 id="level"></h3>
+<p id="lesson" aria-live="polite"></p>
+<small id="source"></small>
+</article>
+</div>
+<details open><summary id="count">Memory history</summary>
+<div id="events"></div>
+<button id="undo" hidden>Undo latest</button> <button id="revoke" hidden>Revoke preference</button>
+</details>
+<footer>Synthetic examples only. Live preview sends the text above to Sarvam. Confirmed history stays in local SQLite. Revoke clears the active setting and retains history.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const user=localStorage.recallId ||= crypto.randomUUID()
+el('user').textContent='Learner / '+user.slice(0,6)
+const lessons={
+ basics:'List the four equally likely outcomes: HH, HT, TH, TT. Exactly one head appears in HT and TH. That’s 2 out of 4, or a 50% chance.',
+ advanced:'Let X ∼ Binomial(2, ½). Then P(X = 1) = C(2, 1) · (½)¹ · (½)¹ = ½. The coefficient counts the two possible positions of the head.',
+ none:'What is the probability of getting exactly one head? Choose a learning level in Tutor to see a worked solution.'
+}
+let token,version,current
+function discard(){el('proposal').hidden=true;token=null}
+function render(data){
+ discard()
+ version=data.history.length
+ current=data.current||'none'
+ el('level').textContent={none:'No active memory',basics:'Step by step',advanced:'Binomial method'}[current]
+ el('lesson').textContent=lessons[current]
+ el('mode').textContent=data.mode==='Offline mock'?data.mode:'Live · Sarvam 105B'
+ el('version').textContent='v'+version
+ el('source').textContent=data.current?'Confirmed · probability / '+current:'Default question'
+ el('count').textContent='Memory history · '+version+' events'
+ el('undo').hidden=!version
+ el('revoke').hidden=!data.current
+ el('events').replaceChildren(...data.history.map((e,i)=>{
+  const node=document.createElement('div')
+  node.textContent='v'+e.version+' · '+(i?'Past':'Current')+' · '+(e.level||'Off')+' · '+e.action+' · '+e.source+' · '+e.created+' UTC\n'+e.reason
+  return node
+ }))
+}
+async function run(action){
+ const text=el('message').value
+ const controls=document.querySelectorAll('button,textarea')
+ controls.forEach(b=>b.disabled=true)
+ el('error').textContent=''
+ if(action==='preview'){discard();el('preview').textContent='Reading preference…'}
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({user,action,version,token,text:action==='preview'?text:undefined})})
+  const data=await res.json()
+  if(!res.ok)throw Error(data.error)
+  if(action==='preview'){
+   token=data.token
+   el('diff').textContent='Probability · '+current+' → '+data.level
+   el('proposal').hidden=false
+  }else render(data)
+ }catch(err){discard();el('error').textContent=err.message}
+ finally{controls.forEach(b=>b.disabled=false);el('preview').textContent='Preview memory →'}
+}
+el('message').oninput=el('cancel').onclick=discard
+el('basic').onclick=()=>{discard();el('message').value=el('message').defaultValue}
+el('advanced').onclick=()=>{discard();el('message').value='Ab probability ke basics clear hain, advanced formulas se samjhao'}
+for(const id of ['preview','undo','revoke','confirmSave'])el(id).onclick=()=>run(id==='confirmSave'?'confirm':id)
+run('state')
+</script>
+</html>
