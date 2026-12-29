@@ -1,0 +1,16 @@
+[Unit]
+Description=Recall class 10 (private HTTPS)
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/recall
+Environment=RECALL_HTTPS=1
+EnvironmentFile=-%h/.config/recall/sarvam.env
+ExecStart=%h/recall/.venv/bin/python -B phone.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

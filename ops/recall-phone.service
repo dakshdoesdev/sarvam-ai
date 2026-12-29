@@ -1,0 +1,15 @@
+[Unit]
+Description=Recall class 10 (phone)
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/recall
+UnsetEnvironment=SARVAM_API_KEY
+ExecStart=/usr/bin/python -B phone.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

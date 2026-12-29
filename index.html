@@ -1,111 +1,236 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recall / Probability studio</title>
-<style>
-*{box-sizing:border-box}body{background:#f5f4ef;color:#142f2c;font:16px/1.52 system-ui;margin:0}main{max-width:1110px;margin:auto;padding:24px}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{border-bottom:1px solid #cccfc6;padding-bottom:19px}strong{font-size:23px;letter-spacing:-1px}
-small,label,summary{font:600 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}
-#mode,.badge{background:#d7eddd;padding:6px 10px;border-radius:6px;font-size:13px}
-h1,h2,h3{font:normal 38px/1.12 Georgia;margin:14px 0}h1{font-size:clamp(39px,5vw,64px);letter-spacing:-2px;margin:34px 0 8px}h3{font-size:27px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 18px}
-section,details{padding:clamp(18px,3vw,32px);background:white;border:1px solid #d9dcd4;border-radius:20px;min-width:0}
-article{background:#103d38;color:#f9f8eb;border-radius:20px;padding:32px;min-width:0}
-article small,article h3{color:#cdf58b}article p{font:22px/1.5 Georgia}
-textarea{width:100%;resize:vertical;border:1px solid #bfcdc6;background:#fbfbf7;border-radius:10px;padding:14px;font:inherit;margin:10px 0}
-button,summary{cursor:pointer}button{border:none;background:#ecefe9;color:inherit;font:600 14px system-ui;border-radius:9px;padding:10px 14px}
-button:hover{filter:brightness(.93)}button:disabled{opacity:.5;cursor:wait}.primary{background:#c6ed78;color:#19372d;padding:13px 18px}
-#proposal{border-top:1px solid #ddd;margin-top:16px;padding-top:12px}#error{color:#a83212}
-#events div{padding:14px 0;border-top:1px solid #ddd;margin-top:15px;overflow-wrap:anywhere;white-space:pre-line}
-.coins{display:flex;gap:14px;margin:30px 0}.coins b{display:grid;place-items:center;background:#ffd799;color:#153e37;border-radius:50%;height:58px;width:58px;border:4px double #153e37;font:26px Georgia}
-.coins b+b{background:#acdacc}footer{margin:16px 0;font-size:13px;color:#49625b}
-@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:15px}article{padding:22px}}
-</style>
-<main>
-<header><strong>◒ &nbsp;Recall</strong><span id="mode">Connecting…</span><small id="user"></small></header>
-<h1>Teach it once. Correct it anytime.</h1>
-Two learning apps share one preference. You decide what sticks.
-<div class="grid">
-<section>
-<small>01 &nbsp; / &nbsp; Teach a preference</small><h2>Tutor</h2>
-<div class="row"><button id="basic">Start with basics</button><button id="advanced">Try a correction</button></div>
-<textarea id="message" aria-label="Learning preference" rows="3" maxlength="400">probability samajh nahi aati, basics se samjhao</textarea>
-<button id="preview" class="primary">Preview memory →</button>
-<div id="proposal" hidden>
-<small>Inferred · unsaved</small><p id="diff"></p>
-<button id="confirmSave" class="primary">Confirm & save</button> <button id="cancel">Discard</button>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCF8EF">
+<link rel="icon" href="data:,">
+<title>Pip’s Trail · Recall</title>
+<link rel="stylesheet" href="/trail.css">
+<link rel="stylesheet" href="/voice.css">
+<body class="is-booting">
+<div id="splash" class="splash" role="status" aria-live="polite" aria-label="Loading Recall">
+  <div class="splash-card">
+    <svg class="splash-pip" aria-hidden="true" viewBox="0 0 165 145" fill="#233350" stroke="#233350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g class="splash-bird">
+        <g fill="#ffbb35"><ellipse cx="68" cy="134" rx="17" ry="6"/><ellipse cx="114" cy="134" rx="17" ry="6"/></g>
+        <path d="M55 88Q14 82 13 48Q18 35 52 68Z"/>
+        <path d="M122 74Q159 92 151 111Q141 117 119 98Z"/>
+        <path d="M47 77Q22 134 73 134H108Q150 131 124 71Z"/>
+        <path fill="#fffdf6" d="M65 84Q37 128 72 133H102Q128 130 109 84Z"/>
+        <path d="M43 58Q43 11 86 10Q133 9 136 55Q137 87 90 88Q44 87 43 58"/>
+        <path fill="#fffdf6" stroke="none" d="M51 57C51 26 77 23 87 42C100 19 129 30 128 57C127 88 52 89 51 57"/>
+        <ellipse cx="71" cy="53" rx="3" ry="4"/><ellipse cx="106" cy="53" rx="3" ry="4"/>
+        <path stroke="#f2a48c" stroke-width="5" d="M59 62h6m46 0h6"/>
+        <path fill="#ffb731" d="M81 60q7-7 15 0l-8 7z"/>
+        <g fill="#f7cc52"><path d="M45 71Q81 88 132 70L133 83Q95 103 43 84Z"/><path d="M105 86l15-4 11 30-14 4z"/><path d="M99 88l14-3 4 37-14 2Z"/></g>
+      </g>
+    </svg>
+    <div class="splash-brand">recall<span>.</span></div>
+    <p class="splash-sub">Pip’s Trail · Class 10 &amp; 12 Maths</p>
+    <div class="splash-bar" aria-hidden="true"><i></i></div>
+    <p id="splashStatus" class="splash-status">Loading your trail…</p>
+    <div id="splashError" class="splash-error" role="alert" hidden>
+      <p id="splashErrorMsg"></p>
+      <button type="button" id="splashRetry" class="primary">Retry</button>
+    </div>
+  </div>
 </div>
-<div id="error" role="alert"></div>
-</section>
-<article>
-<div class="row"><small>02 &nbsp; / &nbsp; Reader</small><small id="version"></small></div>
-<h2>Two fair coin tosses</h2>
-<div class="coins"><b>H</b><b>T</b></div>
-<h3 id="level"></h3>
-<p id="lesson" aria-live="polite"></p>
-<small id="source"></small>
-</article>
-</div>
-<details open><summary id="count">Memory history</summary>
-<div id="events"></div>
-<button id="undo" hidden>Undo latest</button> <button id="revoke" hidden>Revoke preference</button>
-</details>
-<footer>Synthetic examples only. Live preview sends the text above to Sarvam. Confirmed history stays in local SQLite. Revoke clears the active setting and retains history.</footer>
-</main>
-<script>
-const el=id=>document.getElementById(id)
-const user=localStorage.recallId ||= crypto.randomUUID()
-el('user').textContent='Learner / '+user.slice(0,6)
-const lessons={
- basics:'List the four equally likely outcomes: HH, HT, TH, TT. Exactly one head appears in HT and TH. That’s 2 out of 4, or a 50% chance.',
- advanced:'Let X ∼ Binomial(2, ½). Then P(X = 1) = C(2, 1) · (½)¹ · (½)¹ = ½. The coefficient counts the two possible positions of the head.',
- none:'What is the probability of getting exactly one head? Choose a learning level in Tutor to see a worked solution.'
-}
-let token,version,current
-function discard(){el('proposal').hidden=true;token=null}
-function render(data){
- discard()
- version=data.history.length
- current=data.current||'none'
- el('level').textContent={none:'No active memory',basics:'Step by step',advanced:'Binomial method'}[current]
- el('lesson').textContent=lessons[current]
- el('mode').textContent=data.mode==='Offline mock'?data.mode:'Live · Sarvam 105B'
- el('version').textContent='v'+version
- el('source').textContent=data.current?'Confirmed · probability / '+current:'Default question'
- el('count').textContent='Memory history · '+version+' events'
- el('undo').hidden=!version
- el('revoke').hidden=!data.current
- el('events').replaceChildren(...data.history.map((e,i)=>{
-  const node=document.createElement('div')
-  node.textContent='v'+e.version+' · '+(i?'Past':'Current')+' · '+(e.level||'Off')+' · '+e.action+' · '+e.source+' · '+e.created+' UTC\n'+e.reason
-  return node
- }))
-}
-async function run(action){
- const text=el('message').value
- const controls=document.querySelectorAll('button,textarea')
- controls.forEach(b=>b.disabled=true)
- el('error').textContent=''
- if(action==='preview'){discard();el('preview').textContent='Reading preference…'}
- try{
-  const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({user,action,version,token,text:action==='preview'?text:undefined})})
-  const data=await res.json()
-  if(!res.ok)throw Error(data.error)
-  if(action==='preview'){
-   token=data.token
-   el('diff').textContent='Probability · '+current+' → '+data.level
-   el('proposal').hidden=false
-  }else render(data)
- }catch(err){discard();el('error').textContent=err.message}
- finally{controls.forEach(b=>b.disabled=false);el('preview').textContent='Preview memory →'}
-}
-el('message').oninput=el('cancel').onclick=discard
-el('basic').onclick=()=>{discard();el('message').value=el('message').defaultValue}
-el('advanced').onclick=()=>{discard();el('message').value='Ab probability ke basics clear hain, advanced formulas se samjhao'}
-for(const id of ['preview','undo','revoke','confirmSave'])el(id).onclick=()=>run(id==='confirmSave'?'confirm':id)
-run('state')
-</script>
-</html>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="trailIcon" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="bookIcon" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></symbol>
+<symbol id="notesIcon" viewBox="0 0 24 24"><path d="M13 3H5Q3 3 3 5v14q0 2 2 2h13q2 0 2-2v-5M8 9h3m-3 4h2m3 3 1-4 7-8 2 2-7 9z"/></symbol>
+<symbol id="meIcon" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 21q0-7 9-7t9 7Z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-13 5h2"/></symbol>
+</defs></svg>
+<header><button class="brand" data-do="home">recall<span>.</span></button>
+<nav aria-label="Main"><div id="pill"></div>
+<button data-do="home"><svg><use href="#trailIcon"/></svg>Trail</button>
+<button data-do="library"><svg><use href="#bookIcon"/></svg>Library</button>
+<button data-do="notes"><svg><use href="#notesIcon"/></svg>Notes</button>
+<button data-do="me"><svg><use href="#meIcon"/></svg>Me</button></nav>
+<select id="topic" aria-label="Choose maths chapter"><optgroup label="Class 10 · Maths"><option value="probability">Probability</option><option value="mean">Grouped mean</option></optgroup><optgroup label="Class 12 · Maths (041)"><option value="c12-ch01">Ch 1 · Relations &amp; Functions</option><option value="c12-ch02">Ch 2 · Inverse Trig</option><option value="c12-ch03">Ch 3 · Matrices</option><option value="c12-ch04">Ch 4 · Determinants</option><option value="c12-ch05">Ch 5 · Continuity &amp; Diff.</option><option value="c12-ch06">Ch 6 · App. of Derivatives</option><option value="c12-ch07">Ch 7 · Integrals</option><option value="c12-ch08">Ch 8 · App. of Integrals</option><option value="c12-ch09">Ch 9 · Diff. Equations</option><option value="c12-ch10">Ch 10 · Vector Algebra</option><option value="c12-ch11">Ch 11 · 3D Geometry</option><option value="c12-ch12">Ch 12 · Linear Programming</option><option value="c12-ch13">Ch 13 · Cond. Probability</option></optgroup></select></header>
+<div id="error" role="alert"></div><div id="announce" class="sr" role="status"></div>
+<main id="view" tabindex="-1"></main>
+<template id="pip">
+<svg class="pip" aria-hidden="true" viewBox="0 0 165 145" fill="#233350" stroke="#233350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="bird">
+<g fill="#ffbb35"><ellipse cx="68" cy="134" rx="17" ry="6"/><ellipse cx="114" cy="134" rx="17" ry="6"/></g>
+<path class="wing" d="M55 88Q14 82 13 48Q18 35 52 68Z"/>
+<path class="rightWing" d="M122 74Q159 92 151 111Q141 117 119 98Z"/>
+<path d="M47 77Q22 134 73 134H108Q150 131 124 71Z"/>
+<path fill="#fffdf6" d="M65 84Q37 128 72 133H102Q128 130 109 84Z"/>
+<g class="face">
+<path d="M43 58Q43 11 86 10Q133 9 136 55Q137 87 90 88Q44 87 43 58"/>
+<path fill="#fffdf6" stroke="none" d="M51 57C51 26 77 23 87 42C100 19 129 30 128 57C127 88 52 89 51 57"/>
+<g class="eyes"><ellipse cx="71" cy="53" rx="3" ry="4"/><ellipse cx="106" cy="53" rx="3" ry="4"/></g>
+<path class="smile" fill="none" d="M65 54q5-10 11 0m24 0q5-10 11 0"/>
+<path stroke="#f2a48c" stroke-width="5" d="M59 62h6m46 0h6"/>
+<path class="beak" fill="#ffb731" d="M81 60q7-7 15 0l-8 7z"/></g>
+<g class="scarf" fill="#f7cc52"><path d="M45 71Q81 88 132 70L133 83Q95 103 43 84Z"/><path d="M105 86l15-4 11 30-14 4z"/><path d="M99 88l14-3 4 37-14 2Z"/></g>
+</g><path fill="none" stroke="#f5b52c" stroke-width="5" d="M26 31l-9-8M38 21l-4-12M13 39l-9-2"/></svg>
+</template>
+<template id="pip-call">
+<svg class="pip-call-svg" aria-hidden="true" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="pipBodyG" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#31476e"/>
+<stop offset="52%" stop-color="#233350"/>
+<stop offset="100%" stop-color="#19253b"/>
+</linearGradient>
+<linearGradient id="pipFaceG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fffef9"/>
+<stop offset="82%" stop-color="#fcf7ea"/>
+<stop offset="100%" stop-color="#f3e8d2"/>
+</linearGradient>
+<linearGradient id="pipScarfG" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ffe072"/>
+<stop offset="60%" stop-color="#f7cc52"/>
+<stop offset="100%" stop-color="#e3a821"/>
+</linearGradient>
+<linearGradient id="pipBeakTopG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ffd25b"/>
+<stop offset="100%" stop-color="#f5a623"/>
+</linearGradient>
+<linearGradient id="pipBeakBotG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ee9d1f"/>
+<stop offset="100%" stop-color="#cf7e13"/>
+</linearGradient>
+<radialGradient id="pipHaloG" cx="50%" cy="46%" r="50%">
+<stop offset="0%" stop-color="#fff2c9" stop-opacity=".85"/>
+<stop offset="55%" stop-color="#b9dfc8" stop-opacity=".35"/>
+<stop offset="100%" stop-color="#b9dfc8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="c-halo">
+<circle cx="180" cy="186" r="158" fill="url(#pipHaloG)"/>
+<circle class="c-ring c-ring-a" cx="180" cy="186" r="126" fill="none" stroke="#8bc7aa" stroke-width="4"/>
+<circle class="c-ring c-ring-b" cx="180" cy="186" r="144" fill="none" stroke="#f7cc52" stroke-width="3"/>
+</g>
+<g class="c-bird">
+<g class="c-feet" fill="#ffb731" stroke="#233350" stroke-width="5" stroke-linejoin="round">
+<ellipse cx="132" cy="368" rx="34" ry="13"/>
+<ellipse cx="228" cy="368" rx="34" ry="13"/>
+</g>
+<path class="c-wing-l" d="M88 228C28 240 20 302 52 324C74 338 96 312 104 268Z" fill="#233350" stroke="#233350" stroke-width="5" stroke-linejoin="round"/>
+<path class="c-wing-r" d="M272 228C332 240 340 302 308 324C286 338 264 312 256 268Z" fill="#233350" stroke="#233350" stroke-width="5" stroke-linejoin="round"/>
+<path class="c-torso" d="M84 218C52 316 86 372 180 374C274 372 308 316 276 218Z" fill="url(#pipBodyG)" stroke="#233350" stroke-width="5.5" stroke-linejoin="round"/>
+<path class="c-belly" d="M116 232C94 314 118 362 180 364C242 362 266 314 244 232Z" fill="#fffdf6" stroke="none"/>
+<path d="M118 232C142 256 218 256 242 232" fill="none" stroke="#efe5d1" stroke-width="4" stroke-linecap="round"/>
+<g class="c-scarf">
+<g class="c-scarf-tails" stroke="#233350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path class="c-scarf-tail-b" d="M214 236L242 226L264 314L234 322Z" fill="#e6ac24"/>
+<path d="M225 274L251 267M231 298L258 291" stroke="#fff6d5" stroke-width="4" stroke-linecap="round"/>
+<path class="c-scarf-tail-a" d="M196 238L226 232L235 330L202 334Z" fill="url(#pipScarfG)"/>
+<path d="M201 278L229 275M202 306L232 303" stroke="#fff8dc" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<path d="M74 202C122 236 238 236 286 202L292 234C236 272 124 272 68 234Z" fill="url(#pipScarfG)" stroke="#233350" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M92 219C140 245 220 245 268 219" fill="none" stroke="#fff7d6" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" opacity=".9"/>
+<path d="M84 228C136 258 224 258 276 228" fill="none" stroke="#d99a16" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="212" cy="233" rx="21" ry="15" fill="#f7cc52" stroke="#233350" stroke-width="5"/>
+</g>
+<g class="c-head">
+<path d="M168 48C164 26 179 20 183 39C189 24 202 30 194 49Z" fill="#233350" stroke="#233350" stroke-width="4" stroke-linejoin="round"/>
+<path d="M68 148C66 64 114 38 180 38C246 38 294 64 292 148C291 218 244 240 180 240C116 240 69 218 68 148Z" fill="url(#pipBodyG)" stroke="#233350" stroke-width="6" stroke-linejoin="round"/>
+<path d="M104 82C122 57 154 48 186 50" fill="none" stroke="#47618d" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+<path d="M85 152C85 96 130 74 166 102C174 109 186 109 194 102C230 74 275 96 275 152C274 211 232 226 180 226C128 226 86 211 85 152Z" fill="url(#pipFaceG)"/>
+<g class="c-cheeks">
+<ellipse cx="107" cy="172" rx="18" ry="10.5" fill="#f2a48c" opacity=".82"/>
+<ellipse cx="253" cy="172" rx="18" ry="10.5" fill="#f2a48c" opacity=".82"/>
+</g>
+<g class="c-brows" fill="none" stroke="#233350" stroke-width="5" stroke-linecap="round">
+<path class="c-brow-l" d="M118 118Q134 110 150 116"/>
+<path class="c-brow-r" d="M210 116Q226 110 242 118"/>
+</g>
+<g class="c-eyes">
+<g class="c-eye c-eye-l">
+<ellipse cx="136" cy="144" rx="17" ry="19" fill="#1d2b45"/>
+<ellipse cx="136" cy="148" rx="12" ry="11" fill="#314a75" opacity=".45"/>
+<g class="c-pupils">
+<circle cx="131" cy="137" r="6" fill="#fff"/>
+<circle cx="143" cy="150" r="2.8" fill="#fff" opacity=".85"/>
+</g>
+</g>
+<g class="c-eye c-eye-r">
+<ellipse cx="224" cy="144" rx="17" ry="19" fill="#1d2b45"/>
+<ellipse cx="224" cy="148" rx="12" ry="11" fill="#314a75" opacity=".45"/>
+<g class="c-pupils">
+<circle cx="219" cy="137" r="6" fill="#fff"/>
+<circle cx="231" cy="150" r="2.8" fill="#fff" opacity=".85"/>
+</g>
+</g>
+</g>
+<g class="c-smile-eyes" fill="none" stroke="#233350" stroke-width="7.5" stroke-linecap="round">
+<path d="M119 148Q136 126 153 148"/>
+<path d="M207 148Q224 126 241 148"/>
+</g>
+<g class="c-beak">
+<ellipse class="c-mouth" cx="180" cy="176" rx="19" ry="13" fill="#7c3532"/>
+<path class="c-tongue" d="M167 180Q180 171 193 180Q180 190 167 180Z" fill="#e98473"/>
+<path class="c-beak-bot" d="M154 173Q180 199 206 173Q180 183 154 173Z" fill="url(#pipBeakBotG)" stroke="#233350" stroke-width="4.5" stroke-linejoin="round"/>
+<path class="c-beak-top" d="M148 171Q180 144 212 171Q180 185 148 171Z" fill="url(#pipBeakTopG)" stroke="#233350" stroke-width="4.8" stroke-linejoin="round"/>
+<path d="M162 164Q175 157 186 160" fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+</g>
+</g>
+</g>
+<g class="c-fx-cheer" fill="#f5b52c" stroke="#f5b52c" stroke-width="6" stroke-linecap="round">
+<path d="M52 96L30 78M74 66L60 40M42 130L14 126"/>
+<path d="M308 96L330 78M286 66L300 40M318 130L346 126"/>
+</g>
+<g class="c-fx-think" fill="#f5b52c" stroke="#233350" stroke-width="3">
+<circle cx="286" cy="96" r="8"/>
+<circle cx="306" cy="70" r="11"/>
+<circle cx="332" cy="48" r="7"/>
+</g>
+<g class="c-fx-encourage">
+<path d="M294 64l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f7cc52" stroke="#233350" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="68" cy="90" r="6" fill="#8bc7aa"/>
+</g>
+</svg>
+</template>
+<template id="call-bg">
+<svg class="call-bg-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cbSky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fcf8ef"/>
+<stop offset="48%" stop-color="#eff6f0"/>
+<stop offset="78%" stop-color="#cfe8de"/>
+<stop offset="100%" stop-color="#b4dacb"/>
+</linearGradient>
+<radialGradient id="cbSun" cx="50%" cy="42%" r="36%">
+<stop offset="0%" stop-color="#fff4d1" stop-opacity=".95"/>
+<stop offset="55%" stop-color="#fff0c7" stop-opacity=".35"/>
+<stop offset="100%" stop-color="#fff0c7" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#cbSky)"/>
+<circle cx="600" cy="360" r="340" fill="url(#cbSun)"/>
+<g class="cb-layer cb-far">
+<path d="M-60 610Q160 500 380 575Q600 475 820 565Q1020 495 1260 590V900H-60Z" fill="#d8ece4"/>
+<path d="M-60 655Q210 580 490 630Q780 560 1260 645V900H-60Z" fill="#b7dccd"/>
+</g>
+<g class="cb-layer cb-trees">
+<!-- Outer left pines (no SVG transform attr so reduced-motion CSS never shifts them) -->
+<path d="M135 675L185 515L235 675Z" fill="#6b9f93"/><path d="M150 622L185 515L220 622Q202 633 185 622Q167 633 150 622Z" fill="#f7fbf7"/><rect x="178" y="672" width="14" height="32" rx="4" fill="#4b6b64"/>
+<path d="M225 695L268 558L311 695Z" fill="#52867c"/><path d="M239 648L268 558L297 648Q282 657 268 648Q254 657 239 648Z" fill="#eef6f2"/>
+<!-- Inner left framing pine (visible on 360/390 mobile too) -->
+<path d="M398 670L438 545L478 670Z" fill="#64998d"/><path d="M411 626L438 545L465 626Q452 634 438 626Q424 634 411 626Z" fill="#f7fbf7"/><rect x="432" y="668" width="12" height="28" rx="4" fill="#4b6b64"/>
+<path d="M446 692L474 606L502 692Z" fill="#82b3a6"/><path d="M456 660L474 606L492 660Q483 666 474 660Q465 666 456 660Z" fill="#fcfef9"/>
+<!-- Inner right framing pine (visible on 360/390 mobile too) -->
+<path d="M722 670L762 542L802 670Z" fill="#64998d"/><path d="M735 625L762 542L789 625Q776 633 762 625Q748 633 735 625Z" fill="#f7fbf7"/><rect x="756" y="668" width="12" height="28" rx="4" fill="#4b6b64"/>
+<path d="M698 692L726 604L754 692Z" fill="#82b3a6"/><path d="M708 660L726 604L744 660Q735 666 726 660Q717 666 708 660Z" fill="#fcfef9"/>
+<!-- Outer right pines -->
+<path d="M890 695L933 558L976 695Z" fill="#52867c"/><path d="M904 648L933 558L962 648Q947 657 933 648Q919 657 904 648Z" fill="#eef6f2"/>
+<path d="M968 678L1020 512L1072 678Z" fill="#6b9f93"/><path d="M984 622L1020 512L1056 622Q1038 633 1020 622Q1002 633 984 622Z" fill="#f7fbf7"/><rect x="1013" y="675" width="14" height="32" rx="4" fill="#4b6b64"/>
+</g>
+<g class="cb-layer cb-snow">
+<path d="M-60 698Q260 632 600 676Q940 634 1260 694V900H-60Z" fill="#eaf4ec"/>
+<path d="M-60 738Q320 688 600 726Q880 688 1260 740V900H-60Z" fill="#fcfaf2"/>
+</g>
+<g class="cb-specks" fill="#fffdf6" opacity=".88">
+<circle cx="470" cy="215" r="5"/><circle cx="728" cy="190" r="6"/><circle cx="710" cy="340" r="4.2"/><circle cx="486" cy="365" r="3.8"/><circle cx="290" cy="260" r="5"/><circle cx="910" cy="250" r="4.5"/>
+<circle cx="536" cy="135" r="3.4"/><circle cx="672" cy="128" r="3.8"/>
+</g>
+</svg>
+</template>
+<script src="/trail.js"></script><script src="/voice.js"></script></body></html>

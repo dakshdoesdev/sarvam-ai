@@ -1,0 +1,5 @@
+# Optional runtime dependency for live dictation (Adult Plan & Call Pip, Sarvam Realtime STT WSS relay).
+# License: BSD-3-Clause. Install inside isolated repo venv:
+#   uv venv .venv --python /usr/bin/python3
+#   uv pip install --python .venv/bin/python -r requirements-live.txt
+websockets==17.4
