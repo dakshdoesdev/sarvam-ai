@@ -33,6 +33,10 @@ Most AI tutors give you an answer and move on. Recall helps students work out th
 | **13** Class XII chapters | **78** original practice checks | **2** Class X topics | **47** automated tests |
 | :---: | :---: | :---: | :---: |
 
+## Early classroom feedback
+
+I tried Recall with children at a school, and they loved using the app. This is firsthand, informal feedback, not a formal study of learning outcomes.
+
 ## The learning loop
 
 **Choose a topic → Try it → Get a hint → Solve independently → Review tomorrow**
