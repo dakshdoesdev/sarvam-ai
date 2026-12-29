@@ -10,9 +10,9 @@ A playful, voice-first learning experience for NCERT mathematics, powered by Sar
 
 **Class X & XII · Interactive practice · Voice tutoring · Personalised review**
 
-[Explore the app](#meet-pip) · [See how it works](#the-learning-loop) · [Run locally](#try-recall)
+**[▶ Watch the 1:41 product demo](https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v2-demo)** · [Mobile download](https://github.com/dakshdoesdev/sarvam-ai/releases/download/recall-v2-demo/Recall-V2-Demo-Mobile.mp4) · [Run locally](#try-recall)
 
-<img src="docs/screenshots/hero-home-1280.png" alt="Recall's interactive Class XII home and maths exercise" width="100%">
+<a href="https://github.com/dakshdoesdev/sarvam-ai/releases/tag/recall-v2-demo"><img src="docs/screenshots/hero-home-1280.png" alt="Recall's interactive Class XII home and maths exercise — open the product demo" width="100%"></a>
 
 </div>
 
