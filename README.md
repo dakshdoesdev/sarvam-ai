@@ -1,3 +1,17 @@
+![Recall — five probability puzzles with Pip](cover.svg)
+
+# Learn probability with Pip
+
+Try five short Class 10 maths puzzles. Ask for a clue, check the reasoning and save your notes. Each puzzle records whether you used help on the first successful visit.
+
+**Offline** — download [Recall.html](Recall.html) and open it in a browser with local storage. Notes, progress and nickname stay in that browser profile. Reminders appear only on the open trail.
+
+**Sarvam hints** — set SARVAM_API_KEY on your server, run `python3 trail.py` and visit http://127.0.0.1:8765/trail. Each optional request sends a fixed lesson cue and can use credits. Regular hints work offline. Grading uses fixed answers. Live hints are experimental.
+
+Inspired by [Learn Anything by Nar](https://github.com/Nar101/learn-anything), the trail distinguishes guided and solo practice. Solve puzzle five independently for the first time at least 24 hours after puzzle four to earn the recall label. These fixed questions cannot establish long-term mastery. The full skill is not installed.
+
+[Design swarm prompts](DESIGN.md) · The original memory demo remains at / with separate data.
+
 # Recall · A memory you can correct
 
 A learner who struggled with probability last week might want formulas today.
